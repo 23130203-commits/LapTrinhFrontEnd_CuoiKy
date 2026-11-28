@@ -69,7 +69,6 @@ function Header({ activeCategory, goHome, selectCategory, search }: HeaderProps)
                            onChange={(e) => setKeyword(e.target.value)} aria-label="Từ khóa tìm kiếm" />
                     <button type="submit">Tìm</button>
                 </form>
-                <button type="button" className="header-login">Đăng nhập</button>
             </div>
             <CategoryMenu activeCategory={activeCategory} goHome={goHome} selectCategory={selectCategory} />
 
