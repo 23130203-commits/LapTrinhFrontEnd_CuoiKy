@@ -99,3 +99,79 @@
     color: inherit;
     cursor: pointer;
 }
+.read-history {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 1250px;
+    padding: 15px 20px;
+    background-color: var(--bg);
+    text-align: left;
+    box-sizing: border-box;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1200;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.history-header h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #0b4a9e;
+}
+
+.history-header button {
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.history-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.history-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.history-list li:last-child {
+    border-bottom: none;
+}
+
+.history-list time {
+    font-size: 13px;
+    color: #888;
+    white-space: nowrap;
+}
+.view-rank {
+    font-size: 22px;
+    font-weight: bold;
+    color: #0b4a9e;
+    min-width: 30px;
+}
+.view-title {
+    flex: 1;
+}
+.view-count {
+    font-size: 13px;
+    color: #888;
+    white-space: nowrap;
+}

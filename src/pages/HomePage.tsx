@@ -1,8 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 import type { Article } from '../types/news'
 import { newsList } from '../data/news'
 import NewsCard from '../components/NewsCard'
 import { formatDate, getTime } from '../utils/date'
+import { getReadHistory, save } from '../utils/readHistory'
+import {increaseView} from "../utils/numberView.ts";
+import { getRecommendations } from '../utils/recommendations'
 
 type HomePageProps = {
     activeCategory?: string
@@ -11,6 +14,17 @@ type HomePageProps = {
 
 function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
     const [selectedArticle, setSelectedArticle] = useState<Article | null>(null)
+    const recommendations = useMemo(
+        () => getRecommendations(getReadHistory(), newsList),
+        [selectedArticle],
+    )
+    const openArticle = (article: Article) => {
+        setSelectedArticle(article)
+        increaseView(article)
+    }
+    useEffect(() => {
+        if (selectedArticle) save(selectedArticle)
+    }, [selectedArticle])
 
     const filteredNews = useMemo(() => {
         const normalizedKeyword = keyword.trim().toLocaleLowerCase('vi')
@@ -106,7 +120,8 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
                             <button
                                 className="featured-visual"
                                 type="button"
-                                onClick={() => setSelectedArticle(featuredArticle)}
+                                onClick={() => openArticle(featuredArticle)}
+                                aria-label={`Đọc tin nổi bật: ${featuredArticle.title}`}
                             >
                                 <span className="featured-tag">
                                     TIN NỔI BẬT
@@ -125,7 +140,8 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
                                 <button
                                     className="featured-title"
                                     type="button"
-                                    onClick={() => setSelectedArticle(featuredArticle)}
+                                    onClick={() => openArticle(featuredArticle)}
+                                    aria-label={`Đọc bài: ${featuredArticle.title}`}
                                 >
                                     {featuredArticle.title}
                                 </button>
@@ -142,7 +158,7 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
                                 <button
                                     className="read-more"
                                     type="button"
-                                    onClick={() => setSelectedArticle(featuredArticle)}
+                                    onClick={() => openArticle(featuredArticle)}
                                 >
                                     Đọc bài viết <span>→</span>
                                 </button>
@@ -171,7 +187,7 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
                                 <NewsCard
                                     key={article.id}
                                     article={article}
-                                    onSelect={setSelectedArticle}
+                                    onSelect={openArticle}
                                 />
                             ))}
                         </div>
@@ -180,11 +196,29 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
                             <div className="latest-featured-mobile">
                                 <NewsCard
                                     article={featuredArticle}
-                                    onSelect={setSelectedArticle}
+                                    onSelect={openArticle}
                                 />
                             </div>
                         )}
                     </section>
+
+                    {!activeCategory && !keyword && recommendations.length > 0 && (
+                        <section className="news-section recommendations-section" aria-label="Gợi ý đọc tiếp">
+                            <div className="section-title-row">
+                                <h2>Gợi ý đọc tiếp</h2>
+                                <span>Dựa trên tin bạn vừa đọc</span>
+                            </div>
+                            <div className="news-grid">
+                                {recommendations.map((article) => (
+                                    <NewsCard
+                                        key={article.id}
+                                        article={article}
+                                        onSelect={openArticle}
+                                    />
+                                ))}
+                            </div>
+                        </section>
+                    )}
                 </>
             )}
         </div>
