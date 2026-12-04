@@ -3,9 +3,11 @@ import './css/header.css'
 import logo from '../assets/VNN.png'
 import CategoryMenu from './CategoryMenu'
 import type {FormEvent, MouseEvent} from "react"
-import {getReadHistory, readTime} from '../utils/readHistory.ts'
+import {getReadHistory, readTime, save} from '../utils/readHistory.ts'
 import type { readHistory } from '../utils/readHistory'
-import {getNumberView, type numberView} from "../utils/numberView.ts";
+import {getNumberView, increaseView, type numberView} from "../utils/numberView.ts";
+import {useNavigate} from "react-router-dom";
+import type {Article} from "../types/news.ts";
 
 interface HeaderProps {
     activeCategory?: string
@@ -47,6 +49,15 @@ function Header({ activeCategory, goHome, selectCategory, search }: HeaderProps)
         setShowHistory(false)
         setNumberView(getNumberView())
         setShowNumberView(prev => !prev)
+    }
+
+    const navigate = useNavigate()
+    const openArticle = (article: Article) => {
+        save(article)
+        increaseView(article)
+        setShowHistory(false)
+        setShowNumberView(false)
+        navigate(`/article/${article.id}`)
     }
 
     return (
@@ -92,7 +103,10 @@ function Header({ activeCategory, goHome, selectCategory, search }: HeaderProps)
                         <ul className="history-list">
                             {readHistory.map(item => (
                                 <li key={item.article.id}>
-                                    <span>{item.article.title}</span>
+                                    <a href={`/article/${item.article.id}`} onClick={(e) => {
+                                        e.preventDefault()
+                                        openArticle(item.article)
+                                    }} className="link">{item.article.title}</a>
                                     <time dateTime={new Date(item.readAt).toISOString()}>{readTime(item.readAt)}</time>
                                 </li>
                             ))}
@@ -114,7 +128,10 @@ function Header({ activeCategory, goHome, selectCategory, search }: HeaderProps)
                         <ul className="history-list">
                             {numberView.map((item) => (
                                 <li key={item.article.id}>
-                                    <span className="view-title">{item.article.title}</span>
+                                    <a href={`/article/${item.article.id}`} onClick={(e) => {
+                                        e.preventDefault()
+                                        openArticle(item.article)
+                                    }} className="link">{item.article.title}</a>
                                     <span className="view-count">{item.views} Lượt đọc </span>
                                 </li>
                             ))}

@@ -4,8 +4,9 @@ import type { Article } from '../types/news'
 import { newsList } from '../data/news'
 import NewsCard from '../components/NewsCard'
 import { formatDate, getTime } from '../utils/date'
-import { getReadHistory } from '../utils/readHistory'
+import {getReadHistory, save} from '../utils/readHistory'
 import { getRecommendations } from '../utils/recommendations'
+import {increaseView} from "../utils/numberView.ts";
 
 type HomePageProps = {
     activeCategory?: string
@@ -19,6 +20,8 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
         () => getRecommendations(getReadHistory(), newsList), [],)
 
     const openArticle = (article: Article) => {
+        save(article)
+        increaseView(article)
         navigate(`/article/${article.id}`)
     }
 
