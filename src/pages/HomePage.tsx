@@ -1,10 +1,10 @@
-import { useMemo, useState, useEffect } from 'react'
+import { useMemo } from 'react'
+import { useNavigate } from 'react-router-dom'
 import type { Article } from '../types/news'
 import { newsList } from '../data/news'
 import NewsCard from '../components/NewsCard'
 import { formatDate, getTime } from '../utils/date'
-import { getReadHistory, save } from '../utils/readHistory'
-import {increaseView} from "../utils/numberView.ts";
+import { getReadHistory } from '../utils/readHistory'
 import { getRecommendations } from '../utils/recommendations'
 
 type HomePageProps = {
@@ -13,18 +13,14 @@ type HomePageProps = {
 }
 
 function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
-    const [selectedArticle, setSelectedArticle] = useState<Article | null>(null)
+    const navigate = useNavigate()
+
     const recommendations = useMemo(
-        () => getRecommendations(getReadHistory(), newsList),
-        [selectedArticle],
-    )
+        () => getRecommendations(getReadHistory(), newsList), [],)
+
     const openArticle = (article: Article) => {
-        setSelectedArticle(article)
-        increaseView(article)
+        navigate(`/article/${article.id}`)
     }
-    useEffect(() => {
-        if (selectedArticle) save(selectedArticle)
-    }, [selectedArticle])
 
     const filteredNews = useMemo(() => {
         const normalizedKeyword = keyword.trim().toLocaleLowerCase('vi')
@@ -47,47 +43,6 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
 
     const featuredArticle = filteredNews[0]
     const otherArticles = filteredNews.slice(1)
-
-    if (selectedArticle) {
-        return (
-            <article className="article-detail">
-                <button
-                    className="back-link"
-                    type="button"
-                    onClick={() => setSelectedArticle(null)}
-                >
-                    ← Quay lại trang chủ
-                </button>
-
-                <span className="news-category">
-                    {selectedArticle.category}
-                </span>
-
-                <h1>{selectedArticle.title}</h1>
-
-                <p className="article-summary">
-                    {selectedArticle.summary}
-                </p>
-
-                <div className="news-meta article-byline">
-                    <span>{selectedArticle.author}</span>
-                    <span>
-                        {formatDate(selectedArticle.date)}
-                    </span>
-                </div>
-
-                <div className="article-cover" />
-
-                <p className="article-content">
-                    {selectedArticle.content}
-                </p>
-
-                <p className="article-note">
-                    Nội dung minh họa phục vụ bài tập xây dựng giao diện đọc báo.
-                </p>
-            </article>
-        )
-    }
 
     return (
         <div className="home-page">
