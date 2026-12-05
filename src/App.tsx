@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react'
 import './App.css'
 import MainLayout from "./layouts/MainLayout.tsx";
 import HomePage from './pages/HomePage'
@@ -7,42 +6,53 @@ import SearchPage from './pages/SearchPage.tsx'
 import ArticlePage from './pages/ArticlePage.tsx'
 import type {Article} from "./types/news.ts";
 import { newsList } from './data/news'
+import {Routes, Route, useNavigate, useParams, useSearchParams, useMatch} from "react-router-dom";
 import {save} from "./utils/readHistory.ts";
 import {increaseView} from "./utils/numberView.ts";
 
+function CategoryRoute({onOpen}: {
+  onOpen: (id: number) => void
+}) {
+  const {category} = useParams()
+  return (<CategoryPage category={category || ''} onOpen={onOpen} />)
+}
+
+function SearchRoute({onOpen}:  {
+  onOpen: (id: number) => void
+})  {
+  const [param] = useSearchParams()
+  return (<SearchPage keyword={param.get('q') || ''} onOpen={onOpen} />)
+}
+
+function ArticleRoute({onSelect}: {
+  onSelect: (article: Article) => void
+})  {
+  const {id} = useParams()
+  const navigate = useNavigate()
+  return (<ArticlePage id={Number(id)} onBack={() => navigate(-1)} onSelect={onSelect} />)
+}
+
 function App() {
-  const [activeCategory, setActiveCategory] = useState('')
-  const [keyword, setKeyword] = useState('')
-  const [navigation, setNavigation] = useState(0)
-  const [selectArticle, setSelectArticle] = useState<Article | null>(null)
-  useEffect(() => {
-    if (selectArticle) save(selectArticle)
-  }, [selectArticle])
+  const navigate = useNavigate()
+  const categoryMatch = useMatch('/category/:category')
+  const activeCategory = categoryMatch?.params.category || ''
 
   const goHome = () => {
-    setActiveCategory('')
-    setKeyword('')
-    setNavigation(prev => prev + 1)
-    setSelectArticle(null)
+    navigate('/')
   }
 
   const selectCategory = (category: string) => {
-    setActiveCategory(category)
-    setKeyword('')
-    setNavigation(prev => prev + 1)
-    setSelectArticle(null)
+    navigate(`/category/${encodeURIComponent(category)}`)
   }
 
   const search = (value: string) => {
-    setKeyword(value)
-    setActiveCategory('')
-    setNavigation(prev => prev + 1)
-    setSelectArticle(null)
+    navigate(`/search?q=${encodeURIComponent(value)}`)
   }
 
   const openArticle = (article: Article) => {
-    setSelectArticle(article)
+    save(article)
     increaseView(article)
+    navigate(`/article/${article.id}`)
   }
 
   const openArticleById = (id: number) => {
@@ -53,16 +63,15 @@ function App() {
     }
   }
 
-  let pageContent
-  if (selectArticle) {
-    pageContent = (<ArticlePage id={selectArticle.id} onBack={() => setSelectArticle(null)} onSelect={openArticle} />)
-  } else if (keyword) {
-    pageContent = (<SearchPage keyword={keyword} onOpen={openArticleById} />)
-  } else if (activeCategory) {
-    pageContent = (<CategoryPage category={activeCategory} onOpen={openArticleById} />)
-  } else {
-    pageContent = (<HomePage key={navigation} />)
-  }
+  const pageContent = (
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/category/:category" element={<CategoryRoute onOpen={openArticleById} />}/>
+        <Route path="/search" element={<SearchRoute onOpen={openArticleById} />}/>
+        <Route path="/article/:id" element={<ArticleRoute onSelect={openArticle} />}/>
+        <Route path="*" element={<h2>Không tìm thấy trang</h2>} />
+      </Routes>
+  )
 
   return (
       <MainLayout
