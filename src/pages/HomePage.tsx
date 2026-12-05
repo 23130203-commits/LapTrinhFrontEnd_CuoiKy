@@ -1,11 +1,11 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { Article } from '../types/news'
 import { newsList } from '../data/news'
 import NewsCard from '../components/NewsCard'
 import { formatDate, getTime } from '../utils/date'
-import {getReadHistory, save} from '../utils/readHistory'
-import { getRecommendations } from '../utils/recommendations'
+import { getReadHistory, save } from '../utils/readHistory'
+import { fetchRecommendations } from '../services/recommendationService'
 import {increaseView} from "../utils/numberView.ts";
 
 type HomePageProps = {
@@ -16,8 +16,31 @@ type HomePageProps = {
 function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
     const navigate = useNavigate()
 
-    const recommendations = useMemo(
-        () => getRecommendations(getReadHistory(), newsList), [],)
+    const [recommendations, setRecommendations] = useState<Article[]>([])
+    const [recommendationsLoading, setRecommendationsLoading] = useState(true)
+    const [recommendationsError, setRecommendationsError] = useState(false)
+    const [recommendationRequest, setRecommendationRequest] = useState(0)
+
+    useEffect(() => {
+        let active = true
+        setRecommendationsLoading(true)
+        setRecommendationsError(false)
+
+        fetchRecommendations(getReadHistory(), newsList)
+            .then((articles) => {
+                if (active) setRecommendations(articles)
+            })
+            .catch(() => {
+                if (active) setRecommendationsError(true)
+            })
+            .finally(() => {
+                if (active) setRecommendationsLoading(false)
+            })
+
+        return () => {
+            active = false
+        }
+    }, [recommendationRequest])
 
     const openArticle = (article: Article) => {
         save(article)
@@ -160,21 +183,32 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
                         )}
                     </section>
 
-                    {!activeCategory && !keyword && recommendations.length > 0 && (
+                    {!activeCategory && !keyword && (recommendationsLoading || recommendationsError || recommendations.length > 0) && (
                         <section className="news-section recommendations-section" aria-label="Gợi ý đọc tiếp">
                             <div className="section-title-row">
                                 <h2>Gợi ý đọc tiếp</h2>
                                 <span>Dựa trên tin bạn vừa đọc</span>
                             </div>
-                            <div className="news-grid">
-                                {recommendations.map((article) => (
-                                    <NewsCard
-                                        key={article.id}
-                                        article={article}
-                                        onSelect={openArticle}
-                                    />
-                                ))}
-                            </div>
+                            {recommendationsLoading ? (
+                                <p className="recommendations-message" role="status">Đang tải gợi ý...</p>
+                            ) : recommendationsError ? (
+                                <div className="recommendations-message" role="alert">
+                                    <p>Chưa tải được gợi ý bài viết.</p>
+                                    <button type="button" onClick={() => setRecommendationRequest((count) => count + 1)}>
+                                        Thử lại
+                                    </button>
+                                </div>
+                            ) : (
+                                <div className="news-grid">
+                                    {recommendations.map((article) => (
+                                        <NewsCard
+                                            key={article.id}
+                                            article={article}
+                                            onSelect={openArticle}
+                                        />
+                                    ))}
+                                </div>
+                            )}
                         </section>
                     )}
                 </>

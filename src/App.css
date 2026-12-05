@@ -186,6 +186,31 @@ button {
   background: #f8fafc;
 }
 
+.recommendations-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #66717e;
+  font-size: 14px;
+}
+
+.recommendations-message[role='status'] {
+  min-height: 44px;
+}
+
+.recommendations-message button {
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 4px;
+  color: #fff;
+  background: #bd101a;
+  cursor: pointer;
+}
+
+.recommendations-message button:hover {
+  background: #9f0d16;
+}
+
 .section-title-row {
   display: flex;
   align-items: center;
