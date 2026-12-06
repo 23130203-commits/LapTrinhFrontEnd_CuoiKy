@@ -1,4 +1,4 @@
-import type {ReactNode} from "react";
+import {type ReactNode, useEffect, useState} from "react";
 import Header from "../components/Header.tsx";
 import Footer from "../components/Footer.tsx";
 import "./MainLayout.css"
@@ -13,6 +13,21 @@ interface MainLayoutProps {
 }
 
 function MainLayout({ content, activeCategory, goHome, selectCategory, search }: MainLayoutProps) {
+    const [scrollTop, setScrollTop] = useState(false)
+    useEffect(() => {
+        const handleScroll = () => {
+          setScrollTop(window.scrollY > 300)
+        }
+        handleScroll()
+        window.addEventListener("scroll", handleScroll)
+        return () => {
+            window.removeEventListener("scroll", handleScroll)
+        }
+    }, [])
+    const scrollToTop = () => {
+      window.scrollTo({top: 0, behavior: "smooth"})
+    }
+
     return (
         <div className="main-Layout">
             <Header activeCategory={activeCategory}
@@ -25,6 +40,10 @@ function MainLayout({ content, activeCategory, goHome, selectCategory, search }:
                 goHome={goHome}
                 selectCategory={selectCategory}
             />
+
+            {scrollTop && (
+                <button className="scroll" onClick={scrollToTop}>↑</button>
+            )}
         </div>
     )
 }
