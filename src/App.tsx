@@ -9,6 +9,7 @@ import { newsList } from './data/news'
 import {Routes, Route, useNavigate, useParams, useSearchParams, useMatch} from "react-router-dom";
 import {save} from "./utils/readHistory.ts";
 import {increaseView} from "./utils/numberView.ts";
+import CalendarPage from "./pages/CalendarPage.tsx";
 
 function CategoryRoute({onOpen}: {
   onOpen: (id: number) => void
@@ -70,6 +71,7 @@ function App() {
         <Route path="/search" element={<SearchRoute onOpen={openArticleById} />}/>
         <Route path="/article/:id" element={<ArticleRoute onSelect={openArticle} />}/>
         <Route path="*" element={<h2>Không tìm thấy trang</h2>} />
+        <Route path="/lich-van-nien" element={<CalendarPage />}/>
       </Routes>
   )
 

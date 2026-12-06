@@ -12,3 +12,25 @@
     padding: 24px 16px;
     box-sizing: border-box;
 }
+.scroll {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background-color: #b71c32;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.2s;
+}
+.scroll:hover {
+    background-color: #b71c32;
+}
