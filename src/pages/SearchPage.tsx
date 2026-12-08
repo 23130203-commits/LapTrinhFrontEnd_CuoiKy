@@ -10,13 +10,22 @@ type Props = {
     onOpen: (id: number) => void
 }
 
+function plain(text: string): string {
+    return text
+        .normalize('NFD')
+        .replace(/\p{M}/gu, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'd')
+        .toLowerCase()
+}
+
 function SearchPage({ keyword, articles = newsList, onOpen }: Props) {
-    const key = keyword.trim().toLocaleLowerCase('vi')
+    const words = plain(keyword).trim().split(/\s+/).filter((word) => word !== '')
     const result: Article[] = []
-    if (key !== '') {
+    if (words.length > 0) {
         for (const item of articles) {
-            const text = (item.title + ' ' + item.summary + ' ' + item.content + ' ' + item.category).toLocaleLowerCase('vi')
-            if (text.includes(key)) {
+            const text = plain(item.title + ' ' + item.summary + ' ' + item.content + ' ' + item.category)
+            if (words.every((word) => text.includes(word))) {
                 result.push(item)
             }
         }
@@ -26,7 +35,7 @@ function SearchPage({ keyword, articles = newsList, onOpen }: Props) {
     const openCard = (article: Article) => onOpen(article.id)
 
     let body: ReactNode
-    if (key === '') {
+    if (words.length === 0) {
         body = (
             <div className="empty-state">
                 <h2>Hãy nhập từ khóa để tìm kiếm</h2>
@@ -63,10 +72,11 @@ function SearchPage({ keyword, articles = newsList, onOpen }: Props) {
                     <span className="eyebrow">TÌM KIẾM</span>
                     <h1>Kết quả tìm kiếm</h1>
                 </div>
-                {key !== '' && <span className="updated-label">Từ khóa: {keyword.trim()}</span>}
+                {words.length > 0 && <span className="updated-label">Từ khóa: {keyword.trim()}</span>}
             </div>
             {body}
         </div>
     )
 }
+
 export default SearchPage
