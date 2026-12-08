@@ -128,3 +128,17 @@
 .calendar-day:nth-child(7n):not(.today) {
     color: #b71c32;
 }
+.calendar-lunar {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: normal;
+    opacity: 0.75;
+}
+
+@media (max-width: 600px) {
+    .calendar-lunar {
+        margin-top: 2px;
+        font-size: 11px;
+    }
+}

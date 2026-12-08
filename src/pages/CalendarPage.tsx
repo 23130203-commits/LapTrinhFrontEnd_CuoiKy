@@ -1,5 +1,6 @@
 import './CalendarPage.css'
 import {useState} from "react";
+import {formatLunarCell} from "../utils/Lunar.ts";
 
 function CalendarPage() {
     const today = new Date()
@@ -69,7 +70,10 @@ function CalendarPage() {
                     <div key={i} className={`calendar-day
                         ${date === day ? 'today' : ''}
                         ${date === null ? 'empty' : ''}
-                    `}>{date}</div>
+                    `}>{date}
+                        {date !== null && (
+                            <span className="calendar-lunar" >{formatLunarCell(date, month + 1, year)}</span>
+                        )}</div>
                 ))}
             </div>
         </div>
