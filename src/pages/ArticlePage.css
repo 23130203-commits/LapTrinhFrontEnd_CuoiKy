@@ -1,0 +1,24 @@
+.article-media {
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.article-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.article-source {
+    margin-top: 24px;
+    color: #77818d;
+    font-size: 14px;
+}
+
+.article-source a {
+    color: #bd101a;
+}
