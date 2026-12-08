@@ -2,6 +2,7 @@ import {useState} from "react";
 import type {MouseEvent} from "react";
 import './css/categoryMenu.css'
 import * as React from "react";
+import {useNavigate} from "react-router-dom";
 
 interface CategoryMenuProps {
     activeCategory?: string
@@ -118,11 +119,16 @@ const categories = [
 
 function CategoryMenu({activeCategory, goHome, selectCategory} : CategoryMenuProps) {
     const [isMenu, setIsMenu] = useState(false)
+    const navigate = useNavigate()
     const [openCategory, setOpenCategory] = useState<string | null>(null)
     const [closeCategory, setCloseCategory] = useState<string | null>(null)
     const handleClick = (e: MouseEvent<HTMLAnchorElement>, name: string, parentCategory: string = name) => {
         e.preventDefault()
-        selectCategory?.(name)
+        if (name == "Lịch vạn niên") {
+            navigate('/Lich-van-nien')
+        } else {
+            selectCategory?.(name)
+        }
         setIsMenu(false)
         setOpenCategory(null)
         setCloseCategory(parentCategory)

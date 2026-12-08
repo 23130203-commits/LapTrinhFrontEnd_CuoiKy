@@ -2,6 +2,7 @@ import './css/footer.css'
 import {type MouseEvent} from 'react'
 import logo from '../assets/VNN.png'
 import { FaFacebookF, FaYoutube, FaTiktok } from 'react-icons/fa6'
+import {useNavigate} from "react-router-dom";
 
 const cot1 = ["Chính trị", "Thời sự", "Kinh doanh", "Dân tộc và tôn giáo", "Thể thao", "Giáo dục"]
 const cot2 = ["Thế giới", "Đời sống", "Văn hóa - Giải trí", "Sức khỏe", "Công nghệ", "Ô tô - xe máy"]
@@ -22,8 +23,13 @@ interface FooterProps {
 
 function Footer({goHome, selectCategory}: FooterProps) {
     const year = new Date().getFullYear();
+    const navigate = useNavigate()
     const handleLink = (e: MouseEvent<HTMLAnchorElement>, item: string) => {
         e.preventDefault()
+        if (item == "Lịch vạn niên") {
+            navigate('/lich-van-nien')
+            return
+        }
         selectCategory?.(item)
     }
 
