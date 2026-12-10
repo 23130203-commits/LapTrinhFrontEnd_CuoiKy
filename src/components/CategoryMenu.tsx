@@ -122,11 +122,19 @@ function CategoryMenu({activeCategory, goHome, selectCategory} : CategoryMenuPro
     const navigate = useNavigate()
     const [openCategory, setOpenCategory] = useState<string | null>(null)
     const [closeCategory, setCloseCategory] = useState<string | null>(null)
+    const ADS = 'https://vads.vn/#vnn_source=trangchu&vnn_medium=menu-bottom'
     const handleClick = (e: MouseEvent<HTMLAnchorElement>, name: string, parentCategory: string = name) => {
         e.preventDefault()
         if (name == "Lịch vạn niên") {
             navigate('/Lich-van-nien')
-        } else {
+        } else if (name == "Độc giả gửi bài") {
+            navigate('/doc-gia-gui-bai')
+        } else if (name == "Liên hệ tòa soạn") {
+            navigate('lien-he-toa-soan')
+        } else if (name === "Liên hệ quảng cáo") {
+            window.open(ADS, '_blank', 'noopener,noreferrer')
+        }
+        else {
             selectCategory?.(name)
         }
         setIsMenu(false)
@@ -233,7 +241,7 @@ function CategoryMenu({activeCategory, goHome, selectCategory} : CategoryMenuPro
 
                             <aside className="menu-sidebar">
                                 <div className="menu-sidebar-group">
-                                    {['Talks', 'Hồ sơ', 'Ảnh', 'Video', 'Multimedia', 'Podcast', '24h qua'].map(name => (
+                                    {['Ảnh', 'Video', 'Multimedia', 'Podcast', '24h qua'].map(name => (
                                         <a key={name} href="#" onClick={(e) => handleClick(e, name)}>{name}</a>
                                     ))}
                                 </div>
@@ -245,7 +253,7 @@ function CategoryMenu({activeCategory, goHome, selectCategory} : CategoryMenuPro
                                 </div>
 
                                 <div className="menu-sidebar-group">
-                                    {['Liên hệ tòa soạn', 'Liên hệ quảng cáo', 'Độc giả gửi bài', 'Tuyển dụng', 'Lịch vạn niên'].map(name => (
+                                    {['Liên hệ tòa soạn', 'Liên hệ quảng cáo', 'Độc giả gửi bài', 'Lịch vạn niên'].map(name => (
                                         <a key={name} href="#" onClick={(e) => handleClick(e, name)}>{name}</a>
                                     ))}
                                 </div>
