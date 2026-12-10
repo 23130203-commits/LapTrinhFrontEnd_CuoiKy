@@ -1,0 +1,174 @@
+.office-page {
+    display: grid;
+    grid-template-columns: 1fr 375px;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+}
+
+.office-page h1,
+.office-page h2 {
+    margin: 0 0 28px;
+    font-size: 28px;
+    text-transform: uppercase;
+    color: #2b6cb0;
+}
+
+.required {
+    color: #e5484d;
+}
+
+.office-field {
+    display: grid;
+    grid-template-columns: 175px 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.office-field > label {
+    padding-top: 12px;
+    font-weight: 600;
+    color: #555;
+}
+
+.office-control input,
+.office-control textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    font: inherit;
+    border: 1px solid #cfd4da;
+    border-radius: 3px;
+}
+
+.office-control textarea {
+    min-height: 250px;
+    resize: vertical;
+}
+
+.office-control [aria-invalid='true'] {
+    border-color: #e5484d;
+}
+
+.office-file-input {
+    display: none;
+}
+
+.office-file-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.office-file-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    font: inherit;
+    font-weight: 600;
+    color: #437ec9;
+    background: #fff;
+    border: 1px dashed #437ec9;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.office-file-name button {
+    margin-left: 6px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.office-hint,
+.office-note {
+    font-style: italic;
+    color: #6b7280;
+}
+
+.office-hint {
+    margin: 4px 0 0;
+    font-size: 14px;
+}
+.office-note {
+    margin: 0 0 20px;
+}
+.office-error {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: #e5484d;
+}
+
+.office-actions {
+    padding-left: 187px;
+}
+
+.office-submit {
+    width: 187px;
+    height: 50px;
+    font: inherit;
+    font-size: 18px;
+    color: #fff;
+    background: #b71c32;
+    border: 0;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.office-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.office-info-group p {
+    margin: 0 0 22px;
+    line-height: 1.5;
+}
+
+.office-info-group + .office-info-group {
+    padding-top: 28px;
+    border-top: 1px solid #cfd4da;
+}
+
+@media (max-width: 960px) {
+    .office-page {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    .office-field {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+    .office-field > label {
+        padding-top: 0;
+    }
+    .office-actions {
+        padding-left: 0;
+    }
+    .office-submit {
+        width: 100%;
+    }
+}
+.office-success h2 {
+    margin: 0 0 8px;
+    color: #2e7d32;
+}
+.office-success p {
+    margin: 0 0 12px;
+}
+.office-file-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    color: #374151;
+}
+.office-page--done {
+    grid-template-columns: 1fr;
+    max-width: 700px;
+}

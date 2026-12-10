@@ -8,7 +8,7 @@ const cot1 = ["Chính trị", "Thời sự", "Kinh doanh", "Dân tộc và tôn 
 const cot2 = ["Thế giới", "Đời sống", "Văn hóa - Giải trí", "Sức khỏe", "Công nghệ", "Ô tô - xe máy"]
 const cot3 = ["Du lịch", "Bất động sản", "Bạn đọc", "Tuần Việt Nam", "Công nghiệp hỗ trợ", "Nông thôn mới"]
 const cot4 = ["Hồ sơ", "Ảnh", "Video", "Multimedia", "Podcast", "24h qua"]
-const lienHe = ["Liên hệ tòa soạn", "Liên hệ quảng cáo", "Tải ứng dụng", "Độc giả gửi bài", "Tuyển dụng", "Lịch vạn niên"]
+const lienHe = ["Liên hệ tòa soạn", "Liên hệ quảng cáo", "Tải ứng dụng", "Độc giả gửi bài", "Lịch vạn niên"]
 const columns = [
     { title: "Chuyên mục", items: cot1 },
     { title: "Xã hội", items: cot2 },
@@ -24,10 +24,23 @@ interface FooterProps {
 function Footer({goHome, selectCategory}: FooterProps) {
     const year = new Date().getFullYear();
     const navigate = useNavigate()
+    const ADS = 'https://vads.vn/#vnn_source=trangchu&vnn_medium=menu-bottom'
     const handleLink = (e: MouseEvent<HTMLAnchorElement>, item: string) => {
         e.preventDefault()
         if (item == "Lịch vạn niên") {
             navigate('/lich-van-nien')
+            return
+        }
+        if (item == "Độc giả gửi bài") {
+            navigate('/doc-gia-gui-bai')
+            return
+        }
+        if (item == "Liên hệ tòa soạn") {
+            navigate('/lien-he-toa-soan')
+            return
+        }
+        if (item == "Liên hệ quảng cáo") {
+            window.open(ADS, '_blank', 'noopener,noreferrer')
             return
         }
         selectCategory?.(item)
@@ -71,12 +84,12 @@ function Footer({goHome, selectCategory}: FooterProps) {
             </div>
             <div className="bottom">
                 <p>
-                    © 1997 - {year} Báo VietNamNet. All rights reserved. Chỉ được phát
+                    © 1997 - {year} Báo VietNamNett. All rights reserved. Chỉ được phát
                     hành lại thông tin từ website này khi có sự đồng ý bằng văn bản
                     của báo VietNamNet.
                 </p>
                 <p>
-                    Công ty Cổ phần Truyền thông VietNamNet
+                    Công ty Cổ phần Truyền thông VietNamNett
                     Hotline:
                     Email:
                     Báo giá:

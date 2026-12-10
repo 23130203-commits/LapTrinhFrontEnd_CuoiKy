@@ -10,6 +10,8 @@ import {Routes, Route, useNavigate, useParams, useSearchParams, useMatch} from "
 import {save} from "./utils/readHistory.ts";
 import {increaseView} from "./utils/numberView.ts";
 import CalendarPage from "./pages/CalendarPage.tsx";
+import SubmitArticle from "./pages/SubmitArticle.tsx";
+import EditorialOffice from "./pages/EditorialOffice.tsx";
 
 function CategoryRoute({onOpen}: {
   onOpen: (id: number) => void
@@ -72,6 +74,8 @@ function App() {
         <Route path="/article/:id" element={<ArticleRoute onSelect={openArticle} />}/>
         <Route path="*" element={<h2>Không tìm thấy trang</h2>} />
         <Route path="/lich-van-nien" element={<CalendarPage />}/>
+        <Route path="/doc-gia-gui-bai" element={<SubmitArticle />}/>
+        <Route path="/lien-he-toa-soan" element={<EditorialOffice />}/>
       </Routes>
   )
 

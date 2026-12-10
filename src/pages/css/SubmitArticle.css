@@ -1,0 +1,127 @@
+.submit-page {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.submit-page h1 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.submit-intro {
+    line-height: 1.6;
+    color: #444;
+    margin-bottom: 24px;
+}
+
+.submit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.submit-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.submit-field label {
+    font-weight: bold;
+}
+
+.required {
+    color: #b71c32;
+}
+
+.submit-field input,
+.submit-field textarea {
+    font: inherit;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.submit-field textarea {
+    min-height: 180px;
+    resize: vertical;
+}
+
+.submit-field input:focus-visible,
+.submit-field textarea:focus-visible {
+    outline: 2px solid #b71c32;
+    outline-offset: 1px;
+}
+
+.submit-field.has-error input,
+.submit-field.has-error textarea {
+    border-color: #b71c32;
+}
+
+.submit-error {
+    color: #b71c32;
+    font-size: 14px;
+}
+
+.submit-hint,
+.submit-note {
+    color: #777;
+    font-size: 14px;
+}
+
+.submit-btn {
+    align-self: flex-start;
+    padding: 10px 32px;
+    font: inherit;
+    font-weight: bold;
+    color: #fff;
+    background-color: #b71c32;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background-color: #8f1527;
+}
+
+.submit-success {
+    padding: 24px;
+    border: 1px solid #2e7d32;
+    border-radius: 4px;
+    background-color: #f1f8f1;
+}
+
+.submit-success h2 {
+    margin-top: 0;
+    color: #2e7d32;
+}
+.submit-file-input {
+    display: none;
+}
+
+.submit-file-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.submit-file-btn {
+    padding: 10px 24px;
+    font: inherit;
+    font-weight: bold;
+    color: #13c0ff;
+    background: #fff;
+    border: 1px dashed #13c0ff;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.submit-file-btn:hover {
+    background: #fdf2f4;
+}
+
+.submit-file-name {
+    font-size: 14px;
+    word-break: break-all;
+}
