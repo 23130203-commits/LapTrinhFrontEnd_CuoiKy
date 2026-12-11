@@ -34,8 +34,6 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
 
     useEffect(() => {
         let active = true
-        setRecommendationsLoading(true)
-        setRecommendationsError(false)
 
         fetchRecommendations(getReadHistory(), newsList)
             .then((articles) => {
@@ -52,6 +50,12 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
             active = false
         }
     }, [recommendationRequest])
+
+    const retryRecommendations = () => {
+        setRecommendationsLoading(true)
+        setRecommendationsError(false)
+        setRecommendationRequest((count) => count + 1)
+    }
 
     const openArticle = (article: Article) => {
         save(article)
@@ -252,7 +256,7 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
                             ) : recommendationsError ? (
                                 <div className="recommendations-message" role="alert">
                                     <p>Chưa tải được gợi ý bài viết.</p>
-                                    <button type="button" onClick={() => setRecommendationRequest((count) => count + 1)}>
+                                    <button type="button" onClick={retryRecommendations}>
                                         Thử lại
                                     </button>
                                 </div>
