@@ -211,6 +211,44 @@ button {
   background: #9f0d16;
 }
 
+.rss-section {
+  margin-top: 12px;
+  padding: 20px;
+  border-radius: 6px;
+  background: #f8fafc;
+}
+
+.rss-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: #66717e;
+  font-size: 14px;
+}
+
+.rss-message button {
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 4px;
+  color: #fff;
+  background: #bd101a;
+  cursor: pointer;
+}
+
+.rss-message button:hover {
+  background: #9f0d16;
+}
+
+.rss-empty-state {
+  padding: 28px 16px;
+}
+
+.news-source {
+  color: #bd101a;
+  font-weight: 650;
+}
+
 .section-title-row {
   display: flex;
   align-items: center;
@@ -424,6 +462,10 @@ button {
     padding: 16px 12px;
   }
 
+  .rss-section {
+    padding: 16px 12px;
+  }
+
   .page-heading h1 {
     font-size: 24px;
   }
@@ -484,6 +526,11 @@ button {
 }
 
 @media (max-width: 430px) {
+  .section-title-row {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
   .news-grid {
     grid-template-columns: 1fr;
   }
