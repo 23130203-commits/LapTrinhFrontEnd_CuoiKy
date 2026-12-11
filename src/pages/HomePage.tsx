@@ -84,6 +84,7 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
 
     const featuredArticle = filteredNews[0]
     const otherArticles = filteredNews.slice(1)
+    const [failedFeaturedImage, setFailedFeaturedImage] = useState<number | null>(null)
 
     return (
         <div className="home-page">
@@ -119,6 +120,16 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
                                 onClick={() => openArticle(featuredArticle)}
                                 aria-label={`Đọc tin nổi bật: ${featuredArticle.title}`}
                             >
+                                {featuredArticle.imageUrl && failedFeaturedImage !== featuredArticle.id ? (
+                                    <img
+                                        className="featured-image"
+                                        src={featuredArticle.imageUrl}
+                                        alt=""
+                                        onError={() => setFailedFeaturedImage(featuredArticle.id)}
+                                    />
+                                ) : (
+                                    <span className="featured-image-fallback" aria-hidden="true">Ảnh đang cập nhật</span>
+                                )}
                                 <span className="featured-tag">
                                     TIN NỔI BẬT
                                 </span>
