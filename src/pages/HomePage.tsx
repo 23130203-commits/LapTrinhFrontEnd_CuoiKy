@@ -79,7 +79,7 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
                 (!normalizedKeyword || searchableText.includes(normalizedKeyword))
             )
         })
-            .sort((a, b) => getTime(b.date) - getTime(a.date))
+            .sort((a, b) => getTime(b.date) - getTime(a.date) || a.id - b.id)
     }, [activeCategory, keyword])
 
     const featuredArticle = filteredNews[0]
