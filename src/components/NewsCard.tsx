@@ -40,6 +40,7 @@ function NewsCard({
                         onError={() => setImageFailed(true)}
                     />
                 )}
+                {!showImage && <span className="news-card-image-fallback">Ảnh đang cập nhật</span>}
                 <span className="image-label">
                     {article.category}
                 </span>
@@ -66,6 +67,7 @@ function NewsCard({
                 )}
 
                 <div className="news-meta">
+                    {article.source && <span className="news-source">Nguồn: {article.source}</span>}
                     <span>{article.author}</span>
 
                     <span>

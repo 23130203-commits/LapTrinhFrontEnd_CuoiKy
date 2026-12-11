@@ -7,6 +7,16 @@ import { formatDate, getTime } from '../utils/date'
 import { getReadHistory, save } from '../utils/readHistory'
 import { fetchRecommendations } from '../services/recommendationService'
 import {increaseView} from "../utils/numberView.ts";
+import { useRss } from '../hooks/useRss'
+import type { RssFeed } from '../service/rssServices'
+
+const rssFeeds: RssFeed[] = [
+    {
+        url: 'http://vietnamnet.vn/rss/index.rss',
+        category: 'Tin mới',
+        source: 'VietNamNet',
+    },
+]
 
 type HomePageProps = {
     activeCategory?: string
@@ -15,6 +25,7 @@ type HomePageProps = {
 
 function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
     const navigate = useNavigate()
+    const { data: rssArticles, loading: rssLoading, error: rssError, retry: retryRss } = useRss(rssFeeds)
 
     const [recommendations, setRecommendations] = useState<Article[]>([])
     const [recommendationsLoading, setRecommendationsLoading] = useState(true)
@@ -23,8 +34,6 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
 
     useEffect(() => {
         let active = true
-        setRecommendationsLoading(true)
-        setRecommendationsError(false)
 
         fetchRecommendations(getReadHistory(), newsList)
             .then((articles) => {
@@ -42,9 +51,19 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
         }
     }, [recommendationRequest])
 
+    const retryRecommendations = () => {
+        setRecommendationsLoading(true)
+        setRecommendationsError(false)
+        setRecommendationRequest((count) => count + 1)
+    }
+
     const openArticle = (article: Article) => {
         save(article)
         increaseView(article)
+        if (article.sourceUrl) {
+            window.open(article.sourceUrl, '_blank', 'noopener,noreferrer')
+            return
+        }
         navigate(`/article/${article.id}`)
     }
 
@@ -64,11 +83,12 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
                 (!normalizedKeyword || searchableText.includes(normalizedKeyword))
             )
         })
-            .sort((a, b) => getTime(b.date) - getTime(a.date))
+            .sort((a, b) => getTime(b.date) - getTime(a.date) || a.id - b.id)
     }, [activeCategory, keyword])
 
     const featuredArticle = filteredNews[0]
     const otherArticles = filteredNews.slice(1)
+    const [failedFeaturedImage, setFailedFeaturedImage] = useState<number | null>(null)
 
     return (
         <div className="home-page">
@@ -104,6 +124,16 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
                                 onClick={() => openArticle(featuredArticle)}
                                 aria-label={`Đọc tin nổi bật: ${featuredArticle.title}`}
                             >
+                                {featuredArticle.imageUrl && failedFeaturedImage !== featuredArticle.id ? (
+                                    <img
+                                        className="featured-image"
+                                        src={featuredArticle.imageUrl}
+                                        alt=""
+                                        onError={() => setFailedFeaturedImage(featuredArticle.id)}
+                                    />
+                                ) : (
+                                    <span className="featured-image-fallback" aria-hidden="true">Ảnh đang cập nhật</span>
+                                )}
                                 <span className="featured-tag">
                                     TIN NỔI BẬT
                                 </span>
@@ -183,6 +213,38 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
                         )}
                     </section>
 
+                    {!activeCategory && !keyword && (
+                        <section className="news-section rss-section" aria-label="Tin RSS">
+                            <div className="section-title-row">
+                                <h2>Tin mới từ VietNamNet</h2>
+                                {!rssLoading && !rssError && <span>{rssArticles.length} bài viết</span>}
+                            </div>
+                            {rssLoading ? (
+                                <p className="rss-message" role="status">Đang tải tin RSS...</p>
+                            ) : rssError ? (
+                                <div className="rss-message" role="alert">
+                                    <p>{rssError}</p>
+                                    <button type="button" onClick={retryRss}>Thử tải lại</button>
+                                </div>
+                            ) : rssArticles.length === 0 ? (
+                                <div className="empty-state rss-empty-state">
+                                    <h2>Chưa có tin RSS</h2>
+                                    <p>Nguồn tin chưa trả về bài viết nào.</p>
+                                </div>
+                            ) : (
+                                <div className="news-grid">
+                                    {rssArticles.slice(0, 6).map((article) => (
+                                        <NewsCard
+                                            key={article.id}
+                                            article={article}
+                                            onSelect={openArticle}
+                                        />
+                                    ))}
+                                </div>
+                            )}
+                        </section>
+                    )}
+
                     {!activeCategory && !keyword && (recommendationsLoading || recommendationsError || recommendations.length > 0) && (
                         <section className="news-section recommendations-section" aria-label="Gợi ý đọc tiếp">
                             <div className="section-title-row">
@@ -194,7 +256,7 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
                             ) : recommendationsError ? (
                                 <div className="recommendations-message" role="alert">
                                     <p>Chưa tải được gợi ý bài viết.</p>
-                                    <button type="button" onClick={() => setRecommendationRequest((count) => count + 1)}>
+                                    <button type="button" onClick={retryRecommendations}>
                                         Thử lại
                                     </button>
                                 </div>
