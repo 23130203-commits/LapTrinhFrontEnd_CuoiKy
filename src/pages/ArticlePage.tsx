@@ -64,6 +64,19 @@ function ArticlePage({ id, articles = newsList, onBack, onSelect }: Props) {
                         {text}
                     </p>
                 ))}
+                {article.sourceUrl && (
+                    <div className="article-original">
+                        <a href={article.sourceUrl} target="_blank" rel="noopener noreferrer">
+                            Mở bài gốc trên {article.source || 'trang báo'} ↗
+                        </a>
+                        <iframe
+                            className="article-frame"
+                            src={article.sourceUrl}
+                            title={article.title}
+                            loading="lazy"
+                        />
+                    </div>
+                )}
             </article>
 
             {onSelect && related.length > 0 && (
