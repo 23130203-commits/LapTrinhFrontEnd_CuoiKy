@@ -36,10 +36,7 @@ function MainLayout({ content, activeCategory, goHome, selectCategory, search }:
                     search={search}></Header>
             <main id="main-content" className="main-layout-content">{content}</main>
 
-            <Footer
-                goHome={goHome}
-                selectCategory={selectCategory}
-            />
+            <Footer />
 
             {scrollTop && (
                 <button className="scroll" onClick={scrollToTop}>↑</button>
