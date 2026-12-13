@@ -1,7 +1,15 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+    plugins: [react()],
+    server: {
+        proxy: {
+            '/rss': {
+                target: 'https://vietnamnet.vn',
+                changeOrigin: true,
+                rewrite: (path) => path.replace(/^\/rss/, ''),
+            },
+        },
+    },
 })
