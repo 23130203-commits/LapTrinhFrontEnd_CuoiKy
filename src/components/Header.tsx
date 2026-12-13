@@ -3,10 +3,9 @@ import './css/header.css'
 import logo from '../assets/VNN.png'
 import CategoryMenu from './CategoryMenu'
 import type {FormEvent, MouseEvent} from "react"
-import {getReadHistory, readTime, save} from '../utils/readHistory.ts'
+import {getReadHistory, readTime} from '../utils/readHistory.ts'
 import type { readHistory } from '../utils/readHistory'
-import {getNumberView, increaseView, type numberView} from "../utils/numberView.ts";
-import {useNavigate} from "react-router-dom";
+import {getNumberView, type numberView} from "../utils/numberView.ts";
 import type {Article} from "../types/news.ts";
 
 interface HeaderProps {
@@ -14,11 +13,11 @@ interface HeaderProps {
     goHome?: () => void
     selectCategory?: (category: string) => void
     search?: (keyword: string) => void
+    openArticle: (article: Article) => void
 }
 
-function Header({ activeCategory, goHome, selectCategory, search }: HeaderProps) {
+function Header({ activeCategory, goHome, selectCategory, search, openArticle }: HeaderProps) {
     const [keyword, setKeyword] = useState('')
-    const [demoMessenge, setDemoMessenge] = useState('')
     const today = new Date().toLocaleDateString('vi-VN', {
         weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric'
     })
@@ -35,7 +34,6 @@ function Header({ activeCategory, goHome, selectCategory, search }: HeaderProps)
     const [readHistory, setReadHistory] = useState<readHistory[]>([])
     const handleReadHistory = (e: MouseEvent<HTMLAnchorElement>) => {
         e.preventDefault()
-        setDemoMessenge('')
         setShowNumberView(false)
         setReadHistory(getReadHistory())
         setShowHistory(prev => !prev)
@@ -44,20 +42,15 @@ function Header({ activeCategory, goHome, selectCategory, search }: HeaderProps)
     const [numberView, setNumberView] = useState<numberView[]>([])
     const handleNumberView = (e: MouseEvent<HTMLAnchorElement>) => {
         e.preventDefault()
-        setDemoMessenge('')
         setReadHistory(getReadHistory())
         setShowHistory(false)
         setNumberView(getNumberView())
         setShowNumberView(prev => !prev)
     }
-
-    const navigate = useNavigate()
-    const openArticle = (article: Article) => {
-        save(article)
-        increaseView(article)
+    const handleOpenArticle = (article: Article) => {
         setShowHistory(false)
         setShowNumberView(false)
-        navigate(`/article/${article.id}`)
+        openArticle(article)
     }
 
     return (
@@ -72,7 +65,7 @@ function Header({ activeCategory, goHome, selectCategory, search }: HeaderProps)
                 </div>
             </div>
             <div className="header-container header-main">
-                <a href="#" className="header-logo" onClick={handleGohome} aria-label="Về trang chủ">
+                <a href="/" className="header-logo" onClick={handleGohome} aria-label="Về trang chủ">
                     <img src={logo} alt="VietNamNet" />
                 </a>
                 <form className="header-search" onSubmit={handleSearch}>
@@ -82,13 +75,6 @@ function Header({ activeCategory, goHome, selectCategory, search }: HeaderProps)
                 </form>
             </div>
             <CategoryMenu activeCategory={activeCategory} goHome={goHome} selectCategory={selectCategory} />
-
-            {demoMessenge && (
-                <div className="demo-messenge" role="status">
-                    <span>{demoMessenge}</span>
-                    <button type="button" onClick={() => setDemoMessenge('')}>X</button>
-                </div>
-            )}
 
             {showHistory && (
                 <div className="read-history">
@@ -105,7 +91,7 @@ function Header({ activeCategory, goHome, selectCategory, search }: HeaderProps)
                                 <li key={item.article.id}>
                                     <a href={`/article/${item.article.id}`} onClick={(e) => {
                                         e.preventDefault()
-                                        openArticle(item.article)
+                                        handleOpenArticle(item.article)
                                     }} className="link">{item.article.title}</a>
                                     <time dateTime={new Date(item.readAt).toISOString()}>{readTime(item.readAt)}</time>
                                 </li>
@@ -130,7 +116,7 @@ function Header({ activeCategory, goHome, selectCategory, search }: HeaderProps)
                                 <li key={item.article.id}>
                                     <a href={`/article/${item.article.id}`} onClick={(e) => {
                                         e.preventDefault()
-                                        openArticle(item.article)
+                                        handleOpenArticle(item.article)
                                     }} className="link">{item.article.title}</a>
                                     <span className="view-count">{item.views} Lượt đọc </span>
                                 </li>
