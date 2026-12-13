@@ -1,6 +1,10 @@
 import type { RssFeed } from '../service/rssServices'
 
 export const feeds: RssFeed[] = [
+    { url: '/vnn/thoi-su/phap-luat.rss', category: 'Pháp luật', source: 'VietNamNet' },
+    { url: '/vnn/kinh-doanh/tai-chinh.rss', category: 'Tài chính', source: 'VietNamNet' },
+    { url: '/vnn/giao-duc/tuyen-sinh.rss', category: 'Tuyển sinh', source: 'VietNamNet' },
+    { url: '/vnn/the-thao/bong-da-viet-nam.rss', category: 'Bóng đá Việt Nam', source: 'VietNamNet' },
     { url: '/vnn/rss/index.rss', category: 'Tin mới', source: 'VietNamNet' },
     { url: '/vnn/dan-toc-ton-giao.rss', category: 'Dân tộc và Tôn giáo', source: 'VietNamNet' },
     { url: '/vnn/xe.rss', category: 'Xe', source: 'VietNamNet' },
