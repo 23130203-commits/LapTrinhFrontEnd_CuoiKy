@@ -5,10 +5,10 @@ export default defineConfig({
     plugins: [react()],
     server: {
         proxy: {
-            '/rss': {
+            '/vnn': {
                 target: 'https://vietnamnet.vn',
                 changeOrigin: true,
-                rewrite: (path) => path.replace(/^\/rss/, ''),
+                rewrite: (path) => path.replace(/^\/vnn/, ''),
             },
         },
     },
