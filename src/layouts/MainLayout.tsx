@@ -2,6 +2,7 @@ import {type ReactNode, useEffect, useState} from "react";
 import Header from "../components/Header.tsx";
 import Footer from "../components/Footer.tsx";
 import "./MainLayout.css"
+import type {Article} from "../types/news.ts";
 
 
 interface MainLayoutProps {
@@ -10,9 +11,10 @@ interface MainLayoutProps {
     goHome?: () => void
     selectCategory?: (category: string) => void
     search?: (keyword: string) => void
+    openArticle?: (article: Article) => void
 }
 
-function MainLayout({ content, activeCategory, goHome, selectCategory, search }: MainLayoutProps) {
+function MainLayout({ content, activeCategory, goHome, selectCategory, search, openArticle }: MainLayoutProps) {
     const [scrollTop, setScrollTop] = useState(false)
     useEffect(() => {
         const handleScroll = () => {
@@ -33,7 +35,9 @@ function MainLayout({ content, activeCategory, goHome, selectCategory, search }:
             <Header activeCategory={activeCategory}
                     goHome={goHome}
                     selectCategory={selectCategory}
-                    search={search}></Header>
+                    search={search}
+                    openArticle={openArticle}
+            ></Header>
             <main id="main-content" className="main-layout-content">{content}</main>
 
             <Footer />

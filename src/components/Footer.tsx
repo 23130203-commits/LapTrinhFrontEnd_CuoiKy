@@ -6,7 +6,7 @@ import {Link} from "react-router-dom";
 const cot1 = ["Chính trị", "Thời sự", "Kinh doanh", "Dân tộc và tôn giáo", "Thể thao", "Giáo dục"]
 const cot2 = ["Thế giới", "Đời sống", "Văn hóa - Giải trí", "Sức khỏe", "Công nghệ", "Ô tô - xe máy"]
 const cot3 = ["Du lịch", "Bất động sản", "Bạn đọc", "Tuần Việt Nam", "Công nghiệp hỗ trợ", "Nông thôn mới"]
-const cot4 = ["Hồ sơ", "Ảnh", "Video", "Multimedia", "Podcast", "24h qua"]
+const cot4 = ["Ảnh", "Video", "Multimedia", "Podcast", "24h qua"]
 const lienHe = ["Liên hệ tòa soạn", "Liên hệ quảng cáo", "Độc giả gửi bài", "Lịch vạn niên"]
 const columns = [
     { title: "Chuyên mục", items: cot1 },
@@ -37,7 +37,6 @@ const routes: Record<string, string> = {
     "Tuần Việt Nam": categoryPath("Tuần Việt Nam"),
     "Công nghiệp hỗ trợ": categoryPath("Công nghiệp hỗ trợ"),
     "Nông thôn mới": categoryPath("Nông thôn mới"),
-    "Hồ sơ": categoryPath("Hồ sơ"),
     "Ảnh": categoryPath("Ảnh"),
     "Video": categoryPath("Video"),
     "Multimedia": categoryPath("Multimedia"),
