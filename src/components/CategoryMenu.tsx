@@ -10,132 +10,133 @@ interface CategoryMenuProps {
     selectCategory?: (category: string) => void
 }
 const categories = [
-    {   name: 'Chính trị', link: '#',
+    {   name: 'Chính trị',
         subCategory: [
-            {name: 'Sự kiện', link: '#'},
-            {name: 'Xây dựng đảng', link: '#'},
-            {name: 'Đối ngoại', link: '#'},
-            {name: 'Bàn luận', link: '#'},
-            {name: 'Kỷ nguyên mới của dân tộc', link: '#'},
-            {name: 'Quốc phòng', link: '#'},
-            {name: 'Quốc hội', link: '#'}
+            {name: 'Sự kiện'},
+            {name: 'Xây dựng đảng'},
+            {name: 'Đối ngoại'},
+            {name: 'Bàn luận'},
+            {name: 'Kỷ nguyên mới của dân tộc'},
+            {name: 'Quốc phòng'},
+            {name: 'Quốc hội'}
         ]},
-    {   name: 'Thời sự', link: '#',
+    {   name: 'Thời sự',
         subCategory: [
-            {name: 'Dân sinh', link: '#'},
-            {name: 'Giao thông', link: '#'},
-            {name: 'Tin nóng', link: '#'},
-            {name: 'Đô thị', link: '#'},
-            {name: 'Pháp luật', link: '#'}
+            {name: 'Dân sinh'},
+            {name: 'Giao thông'},
+            {name: 'Tin nóng'},
+            {name: 'Đô thị'},
+            {name: 'Pháp luật'}
         ]},
-    {   name: 'Kinh doanh', link: '#',
+    {   name: 'Kinh doanh',
         subCategory: [
-            {name: 'Tài chính', link: '#'},
-            {name: 'Đầu tư', link: '#'},
-            {name: 'Thị trường', link: '#'},
-            {name: 'Doanh nhân', link: '#'},
-            {name: 'Tư vấn tài chính', link: '#'}
+            {name: 'Tài chính'},
+            {name: 'Đầu tư'},
+            {name: 'Thị trường'},
+            {name: 'Doanh nhân'},
+            {name: 'Tư vấn tài chính'}
         ]},
-    {   name: 'Thế giới', link: '#',
+    {   name: 'Thế giới',
         subCategory: [
-            {name: 'Thế giới đó đây', link: '#'},
-            {name: 'Chân dung', link: '#'},
-            {name: 'Hồ sơ', link: '#'},
-            {name: 'Việt Nam và Thế giới', link: '#'},
-            {name: 'Bình luận quốc tế', link: '#'}
+            {name: 'Thế giới đó đây'},
+            {name: 'Chân dung'},
+            {name: 'Hồ sơ'},
+            {name: 'Việt Nam và Thế giới'},
+            {name: 'Bình luận quốc tế'}
         ]},
-    {   name: 'Giáo dục', link: '#',
+    {   name: 'Giáo dục',
         subCategory: [
-            {name: 'Nhà trường', link: '#'},
-            {name: 'Tuyển sinh', link: '#'},
-            {name: 'Du học', link: '#'},
-            {name: 'Khoa học', link: '#'},
-            {name: 'AI CONTES', link: '#'},
-            {name: 'Điểm thi THPT', link: '#'},
-            {name: 'Điểm chuẩn CĐ-ĐH', link: '#'}
+            {name: 'Nhà trường'},
+            {name: 'Tuyển sinh'},
+            {name: 'Du học'},
+            {name: 'Khoa học'},
+            {name: 'AI CONTES'},
+            {name: 'Điểm thi THPT'},
+            {name: 'Điểm chuẩn CĐ-ĐH'}
         ]},
-    {   name: 'Công nghệ', link: '#',
+    {   name: 'Công nghệ',
         subCategory: [
-            {name: 'Thị trường', link: '#'},
-            {name: 'Chuyển đổi số', link: '#'},
-            {name: 'Hạ tầng số', link: '#'},
-            {name: 'An ninh mạng', link: '#'},
-            {name: 'Sản phẩm', link: '#'},
-            {name: 'AI', link: '#'}
+            {name: 'Thị trường'},
+            {name: 'Chuyển đổi số'},
+            {name: 'Hạ tầng số'},
+            {name: 'An ninh mạng'},
+            {name: 'Sản phẩm'},
+            {name: 'AI'}
         ]},
-    {   name: 'Thể thao', link: '#',
+    {   name: 'Thể thao',
         subCategory: [
-            {name: 'Bóng đá Việt Nam', link: '#'},
-            {name: 'Bóng đá Thế Giới', link: '#'},
-            {name: 'Tin chuyển nhượng', link: '#'},
-            {name: 'Tường thuật trực tiếp', link: '#'},
-            {name: 'Video thể thao', link: '#'},
-            {name: 'Các môn khác', link: '#'}
+            {name: 'Bóng đá Việt Nam'},
+            {name: 'Bóng đá Thế Giới'},
+            {name: 'Tin chuyển nhượng'},
+            {name: 'Tường thuật trực tiếp'},
+            {name: 'Video thể thao'},
+            {name: 'Các môn khác'}
         ]},
-    {   name: 'Giải trí', link: '#',
+    {   name: 'Giải trí',
         subCategory: [
-            {name: 'Phim truyền hình', link: '#'},
-            {name: 'Sách', link: '#'},
-            {name: 'Mỹ thuật - Sân khấu', link: '#'},
-            {name: 'Di sản', link: '#'},
-            {name: 'Nhạc', link: '#'},
-            {name: 'Thế giới sao', link: '#'}
+            {name: 'Phim truyền hình'},
+            {name: 'Sách'},
+            {name: 'Mỹ thuật - Sân khấu'},
+            {name: 'Di sản'},
+            {name: 'Nhạc'},
+            {name: 'Thế giới sao'}
         ]},
-    {   name: 'Du lịch', link: '#',
+    {   name: 'Du lịch',
         subCategory: [
-            {name: 'Chuyện của ...', link: '#'},
-            {name: 'Đi đây đi đó', link: '#'},
-            {name: 'Ăn ăn uống uống', link: '#'},
-            {name: 'homstay', link: '#'},
-            {name: 'Du lịch đây đó', link: '#'}
+            {name: 'Chuyện của ...'},
+            {name: 'Đi đây đi đó'},
+            {name: 'Ăn ăn uống uống'},
+            {name: 'homstay'},
+            {name: 'Du lịch đây đó'}
         ]},
-    {   name: 'Bất động sản', link: '#',
+    {   name: 'Bất động sản',
         subCategory: [
-            {name: 'Dự án', link: '#'},
-            {name: 'Nội thất', link: '#'},
-            {name: 'Tư vấn', link: '#'},
-            {name: 'Thị trường', link: '#'},
-            {name: 'Nhà đẹp', link: '#'},
-            {name: 'Cơ hội an cư', link: '#'}
+            {name: 'Dự án'},
+            {name: 'Nội thất'},
+            {name: 'Tư vấn'},
+            {name: 'Thị trường'},
+            {name: 'Nhà đẹp'},
+            {name: 'Cơ hội an cư'}
         ]},
-    {   name: 'Xe', link: '#',
+    {   name: 'Xe',
         subCategory: [
-            {name: 'Xe mới', link: '#'},
-            {name: 'Khám phá', link: '#'},
-            {name: 'Diễn đàn', link: '#'},
-            {name: 'Tư vấn', link: '#'},
-            {name: 'Đánh giá xe', link: '#'},
-            {name: 'Giá xe', link: '#'},
-            {name: 'Dữ liệu xe', link: '#'}
+            {name: 'Xe mới'},
+            {name: 'Khám phá'},
+            {name: 'Diễn đàn'},
+            {name: 'Tư vấn'},
+            {name: 'Đánh giá xe'},
+            {name: 'Giá xe'},
+            {name: 'Dữ liệu xe'}
         ]},
-    {   name: 'Bạn đọc', link: '#',
+    {   name: 'Bạn đọc',
         subCategory: [
-            {name: 'Hồi âm', link: '#'},
-            {name: 'Chia sẻ', link: '#'},
-            {name: 'Thơ', link: '#'},
-            {name: 'Ngày tươi sáng', link: '#'}
+            {name: 'Hồi âm'},
+            {name: 'Chia sẻ'},
+            {name: 'Thơ'},
+            {name: 'Ngày tươi sáng'}
         ]}
 ]
 
-function CategoryMenu({activeCategory, goHome, selectCategory} : CategoryMenuProps) {
+function CategoryMenu({activeCategory, goHome} : CategoryMenuProps) {
     const [isMenu, setIsMenu] = useState(false)
     const navigate = useNavigate()
     const [openCategory, setOpenCategory] = useState<string | null>(null)
     const [closeCategory, setCloseCategory] = useState<string | null>(null)
     const ADS = 'https://vads.vn/#vnn_source=trangchu&vnn_medium=menu-bottom'
+    const hrefOf = (name: string) => {
+        if (name === 'Lịch vạn niên') return '/lich-van-nien'
+        if (name === 'Độc giả gửi bài') return '/doc-gia-gui-bai'
+        if (name === 'Liên hệ tòa soạn') return '/lien-he-toa-soan'
+        if (name === 'Liên hệ quảng cáo') return ADS
+        return `/category/${encodeURIComponent(name)}`
+    }
     const handleClick = (e: MouseEvent<HTMLAnchorElement>, name: string, parentCategory: string = name) => {
         e.preventDefault()
-        if (name == "Lịch vạn niên") {
-            navigate('/Lich-van-nien')
-        } else if (name == "Độc giả gửi bài") {
-            navigate('/doc-gia-gui-bai')
-        } else if (name == "Liên hệ tòa soạn") {
-            navigate('lien-he-toa-soan')
-        } else if (name === "Liên hệ quảng cáo") {
-            window.open(ADS, '_blank', 'noopener,noreferrer')
-        }
-        else {
-            selectCategory?.(name)
+        const href = hrefOf(name)
+        if (href === ADS) {
+            window.open(ADS, '_blank')
+        } else {
+            navigate(href)
         }
         setIsMenu(false)
         setOpenCategory(null)
@@ -183,7 +184,7 @@ function CategoryMenu({activeCategory, goHome, selectCategory} : CategoryMenuPro
                                 if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpenCategory(null)
                             }}>
                             <a id={`category-${categories.findIndex(c => c.name === category.name)}`}
-                               href={category.link}
+                               href={hrefOf(category.name)}
                                className={activeCategory === category.name || category.subCategory.some(sub => sub.name === activeCategory) ? 'active' : ''}
                                onClick={(e) => handleClick(e, category.name)}
                                aria-haspopup="true" aria-expanded={openCategory === category.name}
@@ -194,7 +195,7 @@ function CategoryMenu({activeCategory, goHome, selectCategory} : CategoryMenuPro
                                 <ul id={`submenu-${category.name}`} className="dropdown-menu" style={{display: openCategory === category.name ? 'block' : 'none'}}>
                                     {category.subCategory.map(sub => (
                                         <li key={sub.name}>
-                                            <a href={sub.link} onClick={(e) => handleClick(e, sub.name, category.name)}>{sub.name}</a>
+                                            <a href={hrefOf(sub.name)} onClick={(e) => handleClick(e, sub.name, category.name)}>{sub.name}</a>
                                         </li>
                                     ))}
                                 </ul>
