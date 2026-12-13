@@ -1,23 +1,41 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { Article } from '../types/news'
-import { newsList } from '../data/news'
 import NewsCard from '../components/NewsCard'
 import { formatDate, getTime } from '../utils/date'
 import { getReadHistory, save } from '../utils/readHistory'
 import { fetchRecommendations } from '../services/recommendationService'
-import {increaseView} from "../utils/numberView.ts";
-import { useRss } from '../hooks/useRss'
-import { feeds as rssFeeds } from '../config/feeds'
+import { increaseView } from '../utils/numberView.ts'
+
+const HOME_POOL = 12
 
 type HomePageProps = {
     activeCategory?: string
     keyword?: string
+    rssArticles: Article[]
+    rssLoading: boolean
+    rssError: string
+    retryRss: () => void
 }
 
-function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
+function seededShuffle<T>(list: T[], seed: number): T[] {
+    let state = Math.floor(seed * 2147483647) || 1
+    const next = () => {
+        state = (Math.imul(state, 1103515245) + 12345) & 0x7fffffff
+        return state / 0x7fffffff
+    }
+    const copy = [...list]
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(next() * (i + 1))
+        ;[copy[i], copy[j]] = [copy[j], copy[i]]
+    }
+    return copy
+}
+
+function HomePage({ activeCategory, keyword = '', rssArticles, rssLoading, rssError, retryRss }: HomePageProps) {
     const navigate = useNavigate()
-    const { data: rssArticles, loading: rssLoading, error: rssError, retry: retryRss } = useRss(rssFeeds)
+    const [seed] = useState(() => Math.random())
+    const [failedFeaturedImage, setFailedFeaturedImage] = useState<number | null>(null)
 
     const [recommendations, setRecommendations] = useState<Article[]>([])
     const [recommendationsLoading, setRecommendationsLoading] = useState(true)
@@ -26,8 +44,7 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
 
     useEffect(() => {
         let active = true
-
-        fetchRecommendations(getReadHistory(), newsList)
+        fetchRecommendations(getReadHistory(), rssArticles)
             .then((articles) => {
                 if (active) setRecommendations(articles)
             })
@@ -41,7 +58,7 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
         return () => {
             active = false
         }
-    }, [recommendationRequest])
+    }, [recommendationRequest, rssArticles])
 
     const retryRecommendations = () => {
         setRecommendationsLoading(true)
@@ -52,63 +69,61 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
     const openArticle = (article: Article) => {
         save(article)
         increaseView(article)
-        if (article.sourceUrl) {
-            window.open(article.sourceUrl, '_blank', 'noopener,noreferrer')
-            return
-        }
         navigate(`/article/${article.id}`)
     }
 
-    const filteredNews = useMemo(() => {
+    const isHome = !activeCategory && !keyword
+
+    const homeList = useMemo(() => {
+        const newest = [...rssArticles]
+            .sort((a, b) => getTime(b.date) - getTime(a.date))
+            .slice(0, HOME_POOL)
+        return seededShuffle(newest, seed)
+    }, [rssArticles, seed])
+
+    const searchList = useMemo(() => {
         const normalizedKeyword = keyword.trim().toLocaleLowerCase('vi')
-
-        return newsList.filter((article) => {
-            const matchesCategory =
-                !activeCategory || article.category === activeCategory
-
-            const searchableText =
-                `${article.title} ${article.summary} ${article.content} ${article.category}`
+        return rssArticles
+            .filter((article) => {
+                const matchesCategory = !activeCategory || article.category === activeCategory
+                const text = `${article.title} ${article.summary} ${article.content} ${article.category}`
                     .toLocaleLowerCase('vi')
+                return matchesCategory && (!normalizedKeyword || text.includes(normalizedKeyword))
+            })
+            .sort((a, b) => getTime(b.date) - getTime(a.date))
+    }, [rssArticles, activeCategory, keyword])
 
-            return (
-                matchesCategory &&
-                (!normalizedKeyword || searchableText.includes(normalizedKeyword))
-            )
-        })
-            .sort((a, b) => getTime(b.date) - getTime(a.date) || a.id - b.id)
-    }, [activeCategory, keyword])
-
-    const featuredArticle = filteredNews[0]
-    const otherArticles = filteredNews.slice(1)
-    const [failedFeaturedImage, setFailedFeaturedImage] = useState<number | null>(null)
+    const list = isHome ? homeList : searchList
+    const featuredArticle = isHome ? list[0] : undefined
+    const gridArticles = isHome ? list.slice(1) : list
 
     return (
         <div className="home-page">
             <div className="page-heading">
                 <div>
                     <span className="eyebrow">TIN TỨC MỖI NGÀY</span>
-
                     <h1>
-                        {activeCategory ||
-                            (keyword ? 'Kết quả tìm kiếm' : 'Tin tức nổi bật')}
+                        {activeCategory || (keyword ? 'Kết quả tìm kiếm' : 'Tin tức nổi bật')}
                     </h1>
                 </div>
-
-                <span className="updated-label">
-                    Cập nhật liên tục
-                </span>
+                <span className="updated-label">Cập nhật liên tục</span>
             </div>
 
-            {filteredNews.length === 0 ? (
+            {rssLoading ? (
+                <p className="rss-message" role="status">Đang tải tin mới...</p>
+            ) : rssError ? (
+                <div className="rss-message" role="alert">
+                    <p>{rssError}</p>
+                    <button type="button" onClick={retryRss}>Thử tải lại</button>
+                </div>
+            ) : list.length === 0 ? (
                 <div className="empty-state">
-                    <h2>Chưa tìm thấy bài viết phù hợp</h2>
-                    <p>
-                        Thử một từ khóa khác hoặc chọn chuyên mục khác nhé.
-                    </p>
+                    <h2>Chưa có bài viết phù hợp</h2>
+                    <p>Thử một từ khóa khác hoặc chọn chuyên mục khác nhé.</p>
                 </div>
             ) : (
                 <>
-                    {!keyword && !activeCategory && featuredArticle && (
+                    {featuredArticle && (
                         <section className="top-news" aria-label="Tin nổi bật">
                             <button
                                 className="featured-visual"
@@ -126,20 +141,12 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
                                 ) : (
                                     <span className="featured-image-fallback" aria-hidden="true">Ảnh đang cập nhật</span>
                                 )}
-                                <span className="featured-tag">
-                                    TIN NỔI BẬT
-                                </span>
-
-                                <span className="featured-caption">
-                                    {featuredArticle.category}
-                                </span>
+                                <span className="featured-tag">TIN NỔI BẬT</span>
+                                <span className="featured-caption">{featuredArticle.category}</span>
                             </button>
 
                             <div className="featured-copy">
-                                <span className="news-category">
-                                    {featuredArticle.category}
-                                </span>
-
+                                <span className="news-category">{featuredArticle.category}</span>
                                 <button
                                     className="featured-title"
                                     type="button"
@@ -148,21 +155,12 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
                                 >
                                     {featuredArticle.title}
                                 </button>
-
-                                <p>{featuredArticle.summary|| 'Chưa có mô tả cho bài viết này.'}</p>
-
+                                <p>{featuredArticle.summary || 'Chưa có mô tả cho bài viết này.'}</p>
                                 <div className="news-meta">
                                     <span>{featuredArticle.author}</span>
-                                    <span>
-                                        {formatDate(featuredArticle.date)}
-                                    </span>
+                                    <span>{formatDate(featuredArticle.date)}</span>
                                 </div>
-
-                                <button
-                                    className="read-more"
-                                    type="button"
-                                    onClick={() => openArticle(featuredArticle)}
-                                >
+                                <button className="read-more" type="button" onClick={() => openArticle(featuredArticle)}>
                                     Đọc bài viết <span>→</span>
                                 </button>
                             </div>
@@ -176,68 +174,19 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
                                     ? 'Bài viết tìm được'
                                     : activeCategory
                                         ? `Tin ${activeCategory}`
-                                        : 'Tin mới nhất'}
+                                        : 'Tin mới từ VietNamNet'}
                             </h2>
-
-                            <span>{filteredNews.length} bài viết</span>
+                            <span>{list.length} bài viết</span>
                         </div>
 
                         <div className="news-grid">
-                            {(activeCategory || keyword
-                                    ? filteredNews
-                                    : otherArticles
-                            ).map((article) => (
-                                <NewsCard
-                                    key={article.id}
-                                    article={article}
-                                    onSelect={openArticle}
-                                />
+                            {gridArticles.map((article) => (
+                                <NewsCard key={article.id} article={article} onSelect={openArticle} />
                             ))}
                         </div>
-
-                        {!activeCategory && !keyword && featuredArticle && (
-                            <div className="latest-featured-mobile">
-                                <NewsCard
-                                    article={featuredArticle}
-                                    onSelect={openArticle}
-                                />
-                            </div>
-                        )}
                     </section>
 
-                    {!activeCategory && !keyword && (
-                        <section className="news-section rss-section" aria-label="Tin RSS">
-                            <div className="section-title-row">
-                                <h2>Tin mới từ VietNamNet</h2>
-                                {!rssLoading && !rssError && <span>{rssArticles.length} bài viết</span>}
-                            </div>
-                            {rssLoading ? (
-                                <p className="rss-message" role="status">Đang tải tin RSS...</p>
-                            ) : rssError ? (
-                                <div className="rss-message" role="alert">
-                                    <p>{rssError}</p>
-                                    <button type="button" onClick={retryRss}>Thử tải lại</button>
-                                </div>
-                            ) : rssArticles.length === 0 ? (
-                                <div className="empty-state rss-empty-state">
-                                    <h2>Chưa có tin RSS</h2>
-                                    <p>Nguồn tin chưa trả về bài viết nào.</p>
-                                </div>
-                            ) : (
-                                <div className="news-grid">
-                                    {rssArticles.slice(0, 6).map((article) => (
-                                        <NewsCard
-                                            key={article.id}
-                                            article={article}
-                                            onSelect={openArticle}
-                                        />
-                                    ))}
-                                </div>
-                            )}
-                        </section>
-                    )}
-
-                    {!activeCategory && !keyword && (recommendationsLoading || recommendationsError || recommendations.length > 0) && (
+                    {isHome && (recommendationsLoading || recommendationsError || recommendations.length > 0) && (
                         <section className="news-section recommendations-section" aria-label="Gợi ý đọc tiếp">
                             <div className="section-title-row">
                                 <h2>Gợi ý đọc tiếp</h2>
@@ -248,18 +197,12 @@ function HomePage({ activeCategory, keyword = '' }: HomePageProps) {
                             ) : recommendationsError ? (
                                 <div className="recommendations-message" role="alert">
                                     <p>Chưa tải được gợi ý bài viết.</p>
-                                    <button type="button" onClick={retryRecommendations}>
-                                        Thử lại
-                                    </button>
+                                    <button type="button" onClick={retryRecommendations}>Thử lại</button>
                                 </div>
                             ) : (
                                 <div className="news-grid">
                                     {recommendations.map((article) => (
-                                        <NewsCard
-                                            key={article.id}
-                                            article={article}
-                                            onSelect={openArticle}
-                                        />
+                                        <NewsCard key={article.id} article={article} onSelect={openArticle} />
                                     ))}
                                 </div>
                             )}

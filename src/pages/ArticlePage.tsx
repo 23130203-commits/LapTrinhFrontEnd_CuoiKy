@@ -1,4 +1,3 @@
-import { newsList } from '../data/news'
 import type { Article } from '../types/news'
 import NewsCard from '../components/NewsCard'
 import { formatDate } from '../utils/date'
@@ -10,7 +9,7 @@ type Props = {
     onSelect?: (article: Article) => void
 }
 
-function ArticlePage({ id, articles = newsList, onBack, onSelect }: Props) {
+function ArticlePage({ id, articles = [], onBack, onSelect }: Props) {
     let article: Article | null = null
     for (const item of articles) {
         if (item.id === id) {

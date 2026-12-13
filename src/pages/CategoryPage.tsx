@@ -1,4 +1,3 @@
-import { newsList } from '../data/news'
 import type { Article } from '../types/news'
 import NewsCard from '../components/NewsCard'
 import { getTime } from '../utils/date'
@@ -9,7 +8,7 @@ type Props = {
     onOpen: (id: number) => void
 }
 
-function CategoryPage({ category, articles = newsList, onOpen }: Props) {
+function CategoryPage({ category, articles = [], onOpen }: Props) {
     const list: Article[] = []
     for (const item of articles) {
         if (item.category === category) {

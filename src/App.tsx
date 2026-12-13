@@ -5,7 +5,6 @@ import CategoryPage from './pages/CategoryPage'
 import SearchPage from './pages/SearchPage.tsx'
 import ArticlePage from './pages/ArticlePage.tsx'
 import type {Article} from "./types/news.ts";
-import { newsList } from './data/news'
 import { useRss } from './hooks/useRss.ts'
 import { feeds } from './config/feeds.ts'
 import {Routes, Route, useNavigate, useParams, useSearchParams, useMatch} from "react-router-dom";
@@ -42,8 +41,8 @@ function ArticleRoute({articles, onSelect}: {
 
 function App() {
     const navigate = useNavigate()
-    const {data: rssArticles} = useRss(feeds)
-    const articles = [...newsList, ...rssArticles]
+    const {data: rssArticles, loading: rssLoading, error: rssError, retry: retryRss} = useRss(feeds)
+    const articles = rssArticles
     const categoryMatch = useMatch('/category/:category')
     const activeCategory = categoryMatch?.params.category || ''
 
@@ -75,7 +74,7 @@ function App() {
 
     const pageContent = (
         <Routes>
-            <Route path="/" element={<HomePage />} />
+            <Route path="/" element={<HomePage rssArticles={rssArticles} rssLoading={rssLoading} rssError={rssError} retryRss={retryRss} />} />
             <Route path="/category/:category" element={<CategoryRoute articles={articles} onOpen={openArticleById} />}/>
             <Route path="/search" element={<SearchRoute articles={articles} onOpen={openArticleById} />}/>
             <Route path="/article/:id" element={<ArticleRoute articles={articles} onSelect={openArticle} />}/>
