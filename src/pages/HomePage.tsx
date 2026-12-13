@@ -8,15 +8,7 @@ import { getReadHistory, save } from '../utils/readHistory'
 import { fetchRecommendations } from '../services/recommendationService'
 import {increaseView} from "../utils/numberView.ts";
 import { useRss } from '../hooks/useRss'
-import type { RssFeed } from '../service/rssServices'
-
-const rssFeeds: RssFeed[] = [
-    {
-        url: 'http://vietnamnet.vn/rss/index.rss',
-        category: 'Tin mới',
-        source: 'VietNamNet',
-    },
-]
+import { feeds as rssFeeds } from '../config/feeds'
 
 type HomePageProps = {
     activeCategory?: string
