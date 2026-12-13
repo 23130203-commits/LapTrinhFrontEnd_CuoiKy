@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import { newsList } from '../data/news'
 import type { Article } from '../types/news'
 import NewsCard from '../components/NewsCard'
 import { getTime } from '../utils/date'
@@ -19,7 +18,7 @@ function plain(text: string): string {
         .toLowerCase()
 }
 
-function SearchPage({ keyword, articles = newsList, onOpen }: Props) {
+function SearchPage({ keyword, articles = [], onOpen }: Props) {
     const words = plain(keyword).trim().split(/\s+/).filter((word) => word !== '')
     const result: Article[] = []
     if (words.length > 0) {
