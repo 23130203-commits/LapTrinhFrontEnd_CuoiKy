@@ -139,15 +139,6 @@
     color: #888;
     white-space: nowrap;
 }
-.view-rank {
-    font-size: 22px;
-    font-weight: bold;
-    color: black;
-    min-width: 30px;
-}
-.view-title {
-    flex: 1;
-}
 .view-count {
     font-size: 13px;
     color: #888;

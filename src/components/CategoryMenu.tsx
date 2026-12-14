@@ -123,16 +123,17 @@ function CategoryMenu({activeCategory, goHome} : CategoryMenuProps) {
     const [openCategory, setOpenCategory] = useState<string | null>(null)
     const [closeCategory, setCloseCategory] = useState<string | null>(null)
     const ADS = 'https://vads.vn/#vnn_source=trangchu&vnn_medium=menu-bottom'
-    const hrefOf = (name: string) => {
+    const hrefOf = (name: string, parent?: string) => {
         if (name === 'Lịch vạn niên') return '/lich-van-nien'
         if (name === 'Độc giả gửi bài') return '/doc-gia-gui-bai'
         if (name === 'Liên hệ tòa soạn') return '/lien-he-toa-soan'
         if (name === 'Liên hệ quảng cáo') return ADS
-        return `/category/${encodeURIComponent(name)}`
+        const base = `/category/${encodeURIComponent(name)}`
+        return parent && parent !== name ? `${base}?parent=${encodeURIComponent(parent)}` : base
     }
     const handleClick = (e: MouseEvent<HTMLAnchorElement>, name: string, parentCategory: string = name) => {
         e.preventDefault()
-        const href = hrefOf(name)
+        const href = hrefOf(name, parentCategory)
         if (href === ADS) {
             window.open(ADS, '_blank')
         } else {
@@ -185,7 +186,7 @@ function CategoryMenu({activeCategory, goHome} : CategoryMenuProps) {
                             }}>
                             <a id={`category-${categories.findIndex(c => c.name === category.name)}`}
                                href={hrefOf(category.name)}
-                               className={activeCategory === category.name || category.subCategory.some(sub => sub.name === activeCategory) ? 'active' : ''}
+                               className={activeCategory === category.name ? 'active' : ''}
                                onClick={(e) => handleClick(e, category.name)}
                                aria-haspopup="true" aria-expanded={openCategory === category.name}
                                aria-controls={`submenu-${category.name}`}>
@@ -195,7 +196,7 @@ function CategoryMenu({activeCategory, goHome} : CategoryMenuProps) {
                                 <ul id={`submenu-${category.name}`} className="dropdown-menu" style={{display: openCategory === category.name ? 'block' : 'none'}}>
                                     {category.subCategory.map(sub => (
                                         <li key={sub.name}>
-                                            <a href={hrefOf(sub.name)} onClick={(e) => handleClick(e, sub.name, category.name)}>{sub.name}</a>
+                                            <a href={hrefOf(sub.name, category.name)} onClick={(e) => handleClick(e, sub.name, category.name)}>{sub.name}</a>
                                         </li>
                                     ))}
                                 </ul>
