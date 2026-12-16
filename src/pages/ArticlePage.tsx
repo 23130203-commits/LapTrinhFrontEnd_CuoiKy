@@ -69,7 +69,6 @@ function ArticlePage({ id, articles = [], onBack, onSelect, loading = false }: P
                         ← Quay lại
                     </button>
                 )}
-                <span className="news-category">{article.category}</span>
                 <h1>{article.title}</h1>
                 {article.summary && <p className="article-summary">{article.summary}</p>}
 
