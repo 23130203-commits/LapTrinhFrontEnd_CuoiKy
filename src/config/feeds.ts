@@ -29,5 +29,9 @@ export const feeds: RssFeed[] = [
     { url: '/vnn/en.rss', category: 'Enghlish', source: 'VietNamNet' },
     { url: '/vnn/noi-dung-chuyen-de.rss', category: 'Nội dung chuyên đề', source: 'VietNamNet' },
     { url: '/vnn/dinh-chinh.rss', category: 'Đính chính', source: 'VietNamNet' },
-
+    { url: '/vnn/anh.rss', category: 'Ảnh', source: 'VietNamNet' },
+    { url: '/vnn/video.rss', category: 'Video', source: 'VietNamNet' },
+    { url: '/vnn/multimedia.rss', category: 'Multimedia', source: 'VietNamNet' },
+    { url: '/vnn/podcast.rss', category: 'Podcast', source: 'VietNamNet' },
+    { url: '/vnn/tin-tuc-24h.rss', category: '24h qua', source: 'VietNamNet' },
 ]

@@ -151,7 +151,7 @@ export async function fetchAllRss(feeds: RssFeed[], signal?: AbortSignal): Promi
 
     const unique: Article[] = []
     for (const item of list) {
-        if (!unique.some((other) => other.id === item.id)) {
+        if (!unique.some((other) => other.id === item.id && other.category === item.category)) {
             unique.push(item)
         }
     }

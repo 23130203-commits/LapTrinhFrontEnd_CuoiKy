@@ -22,3 +22,35 @@
 .article-source a {
     color: #bd101a;
 }
+.article-figure {
+    margin: 24px auto;
+    padding: 10px;
+    border: 1px solid #e9edf1;
+    border-radius: 6px;
+    background: #f8fafc;
+    text-align: center;
+}
+
+.article-figure-cover {
+    margin: 0 auto 24px;
+}
+
+.article-figure img {
+    display: block;
+    max-width: 100%;
+    max-height: 520px;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 4px;
+    object-fit: contain;
+}
+
+.article-figure figcaption {
+    margin-top: 10px;
+    color: #77818d;
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.5;
+    text-align: center;
+}

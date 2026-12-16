@@ -92,6 +92,7 @@ function App() {
             goHome={goHome}
             selectCategory={selectCategory}
             search={search}
+            openArticle={openArticle}
         />
     )
 }
