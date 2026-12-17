@@ -176,7 +176,7 @@ function HomePage({ activeCategory, keyword = '', rssArticles, rssLoading, rssEr
                                         ? `Tin ${activeCategory}`
                                         : 'Tin mới từ VietNamNet'}
                             </h2>
-                            <span>{list.length} bài viết</span>
+                            <span>{gridArticles.length} bài viết</span>
                         </div>
 
                         <div className="news-grid">
